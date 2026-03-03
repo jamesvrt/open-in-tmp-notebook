@@ -1,0 +1,51 @@
+{
+  "name": "open-in-tmp-notebook",
+  "displayName": "Open in Temp Notebook",
+  "description": "Right-click a flat file to open it in a temporary Jupyter notebook in /tmp",
+  "version": "0.0.1",
+  "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<your-username>/open-in-tmp-notebook"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Notebooks"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "openInTmpNotebook.open",
+        "title": "Open in Temp Notebook"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "openInTmpNotebook.open",
+          "group": "navigation@99",
+          "when": "!explorerResourceIsFolder"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "openInTmpNotebook.open",
+          "group": "navigation@99"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.35",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.9.3"
+  }
+}
